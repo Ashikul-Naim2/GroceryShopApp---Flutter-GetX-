@@ -1,39 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class CartModel extends ChangeNotifier {
+class CartModel extends GetxController {
   //list of items on sale
-  final List _shopItems = [
-    //item name , price , path , color
+  final RxList<List<dynamic>> shopItems = <List<dynamic>>[
     ["Avocado", "4.00", "lib/images/avocado.png", Colors.green],
     ["banana", "4.00", "lib/images/banana.png", Colors.yellow],
     ["Chicken", "4.00", "lib/images/chicken.png", Colors.brown],
     ["Water", "4.00", "lib/images/water.png", Colors.blue],
-  ];
+  ].obs;
 
   //list of cart items
-  List _cartItems = [];
-
-  get shopItems => _shopItems;
-  get cartItems => _cartItems;
+  final RxList<List<dynamic>> cartItems = <List<dynamic>>[].obs;
 
   //add item to cart
   void addItemToCart(int index) {
-    _cartItems.add(_shopItems[index]);
-    notifyListeners();
+    cartItems.add(shopItems[index]);
   }
 
-  //remove item to cart
+  //remove item from cart
   void removeItemFromCart(int index) {
-    _cartItems.removeAt(index);
-    notifyListeners();
+    cartItems.removeAt(index);
   }
 
   //calculate total price
   String calculateTotal() {
-    double totalPrice = 0;
-    for (int i = 0; i < _cartItems.length; i++) {
-      totalPrice += double.parse(_cartItems[i][1]);
+    double total = 0;
+    for (var item in cartItems) {
+      total += double.parse(item[1]);
     }
-    return totalPrice.toStringAsFixed(2);
+    return total.toStringAsFixed(2);
   }
 }
